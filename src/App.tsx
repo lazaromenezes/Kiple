@@ -12,6 +12,8 @@ import DepartmentsPage from "./pages/Departments";
 import TerminationsPage from "./pages/Terminations";
 import SettingsPage from "./pages/Settings";
 import DatabaseSetupPage from "./pages/DatabaseSetup";
+import SatisfacaoPage from "./pages/Satisfacao";
+import SatisfacaoCampanhaPage from "./pages/SatisfacaoCampanha";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 
@@ -33,6 +35,9 @@ const App = () => (
             <Route path="/desligamentos" element={<ProtectedRoute><TerminationsPage /></ProtectedRoute>} />
             <Route path="/configuracoes" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
             <Route path="/setup-banco" element={<ProtectedRoute><DatabaseSetupPage /></ProtectedRoute>} />
+            <Route path="/satisfacao/campanhas" element={<ProtectedRoute><SatisfacaoPage /></ProtectedRoute>} />
+            <Route path="/satisfacao/campanhas/:id" element={<ProtectedRoute><SatisfacaoCampanhaPage /></ProtectedRoute>} />
+            <Route path="/satisfacao" element={<Navigate to="/satisfacao/campanhas" replace />} />
             <Route path="/equipes" element={<Navigate to="/departamentos" replace />} />
             <Route path="/relatorios" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFound />} />

@@ -103,3 +103,42 @@ export const TIPO_DESLIGAMENTO_OPTIONS: TipoDesligamento[] = [
   "termino_contrato",
   "outro",
 ];
+
+// ── Satisfaction / Pesquisa ──────────────────────────────────────────────────
+
+export type CampanhaStatus = "rascunho" | "publicada" | "encerrada" | "arquivada";
+export type PerguntaTipo = "texto_aberto" | "multipla_escolha" | "escolha_unica" | "nps";
+
+export interface Campanha {
+  id: number;
+  titulo: string;
+  descricao: string | null;
+  status: CampanhaStatus;
+  data_inicio: string | null;
+  data_fim: string | null;
+  data_criacao: string;
+  data_atualizacao: string;
+}
+
+export interface OpcaoPergunta {
+  id: number;
+  pergunta_id: number;
+  rotulo: string;
+  ordem: number;
+  data_criacao: string;
+}
+
+export interface Pergunta {
+  id: number;
+  campanha_id: number;
+  texto: string;
+  tipo: PerguntaTipo;
+  ordem: number;
+  obrigatoria: boolean;
+  permite_comentario: boolean;
+  data_criacao: string;
+  data_atualizacao: string;
+  opcoes?: OpcaoPergunta[];
+}
+
+export const PERGUNTA_TIPO_OPTIONS: PerguntaTipo[] = ["texto_aberto", "multipla_escolha", "escolha_unica", "nps"];
